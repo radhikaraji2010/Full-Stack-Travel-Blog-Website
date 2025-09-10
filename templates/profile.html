@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h1>My Profile</h1>
+	<div class="post" style="display:flex; gap:1rem; align-items:center;">
+		<img class="avatar" src="{{ avatar_url(current_user) }}" alt="avatar">
+		<div>
+			<div><strong>{{ current_user.name }}</strong></div>
+			<div class="meta">{{ current_user.email }}</div>
+			<div class="meta">Current theme: {{ current_user.theme|capitalize }}</div>
+		</div>
+	</div>
+
+	<form method="post" enctype="multipart/form-data" class="post">
+		<label>Change profile picture<br>
+			<input type="file" name="avatar" accept="image/*">
+		</label>
+		<br><br>
+		<label>Theme<br>
+			<select name="theme" onchange="this.form.submit()">
+				{% for t in AVAILABLE_THEMES %}
+					<option value="{{ t }}" {% if current_user.theme == t %}selected{% endif %}>{{ t|capitalize }}</option>
+				{% endfor %}
+			</select>
+		</label>
+		<br><br>
+		<button type="submit">Save changes</button>
+	</form>
+{% endblock %}

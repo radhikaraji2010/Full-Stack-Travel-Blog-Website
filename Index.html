@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Ireland Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    
+    <div style="display: flex; align-items: flex-start; width: 100%;">
+      <div>
+        <h1 style="font-family: 'Trebuchet MS', Verdana, Geneva, sans-serif; color: #00897b; letter-spacing: 2px; font-size: 2.5em; text-shadow: 1px 1px 4px #b2dfdb; display: flex; align-items: center; gap: 12px;">
+          <img src="icon.png" alt="Ireland Icon" style="width: 80px; height: auto; margin-right: 10px; box-shadow: 0 1px 4px #b2dfdb;"> Ireland Travel Blog
+        </h1>
+    <p>Explore the beauty of Ireland through my travel blog!</p>
+    <p>Welcome to my travel blog where I share my adventures and experiences in Ireland.</p>
+      </div>
+      <nav style="margin-left: auto; display: flex; align-items: center;">
+        <a href="#about" style="background: #e0f7fa; color: #00796b; padding: 6px 14px; border-radius: 6px; margin: 0 4px; font-weight: bold; text-decoration: underline;">About</a>
+        <a href="#blog" style="background: #e0f7fa; color: #00796b; padding: 6px 14px; border-radius: 6px; margin: 0 4px; font-weight: bold; text-decoration: underline;">Blog</a>
+        <a href="#contact" style="background: #e0f7fa; color: #00796b; padding: 6px 14px; border-radius: 6px; margin: 0 4px; font-weight: bold; text-decoration: underline;">Contact</a>
+      </nav>
+    </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 0.95em;">
+    <button id="themeToggle" style="font-size: 0.95em; padding: 4px 10px;">Dark mode</button>
+    <label style="color: #333; margin: 0 4px 0 0; font-size: 0.95em; display: flex; align-items: center; gap: 4px;">Font Size:
+  <select id="fontSizeSelect" style="width: 110px; min-width: 90px; font-size: 0.95em; padding: 2px 4px; margin-left: 4px; margin-top: 6px; position: relative; top: 4px; background: inherit; color: inherit; border: 1px solid #b3d1e6;">
+        <option value="16px">Medium</option>
+        <option value="20px">Large</option>
+        <option value="24px">Extra Large</option>
+      </select>
+    </label>
+    <label style="color: #333; margin: 0 4px 0 0; font-size: 0.95em;">Font Color:</label>
+  <input type="color" id="fontColorPicker" value="#000000" style="width: 26px; height: 26px; padding: 0; border: 1px solid #b3d1e6; background: inherit; vertical-align: middle;">
+  </div>
+    
+  </header>
+
+  <main>
+    <section id="about">
+  <img src="ireland.jpg" alt="Beautiful Irish landscape" width="70%">
+  <div>
+  <p>
+Welcome to the Ireland Travel Blog, your ultimate guide to exploring the Emerald Isle! This website is dedicated to sharing the wonders, culture, and beauty of Ireland with travelers from around the world. Whether you are planning your first trip or are a seasoned explorer, our blog offers insights, tips, and inspiration for every kind of adventurer.<br><br>
+
+Our mission is to provide comprehensive travel guides, personal stories, and practical advice to help you make the most of your journey through Ireland. From the rugged coastlines of the Wild Atlantic Way to the historic streets of Dublin, we cover destinations both famous and hidden. Our team of passionate writers and photographers are committed to bringing you authentic experiences and up-to-date information.<br><br>
+
+On this site, you will find detailed itineraries, accommodation reviews, and recommendations for the best places to eat, drink, and stay. We believe that travel is about more than just seeing new places—it's about connecting with people, understanding cultures, and creating memories that last a lifetime.<br><br>
+
+We also feature interviews with locals, expert travel tips, and stories from fellow travelers. Our blog posts are designed to inspire you to step off the beaten path and discover the true heart of Ireland. Whether you're interested in hiking, history, food, music, or simply soaking in the breathtaking landscapes, there's something here for everyone.<br><br>
+
+Our photo galleries showcase the stunning beauty of Ireland, from rolling green hills and dramatic cliffs to charming villages and vibrant cities. We encourage our readers to share their own photos and stories, creating a community of like-minded adventurers.<br><br>
+
+In addition to travel inspiration, we provide practical resources such as packing lists, transportation guides, and budgeting tips. Our goal is to make your trip planning as smooth and enjoyable as possible.<br><br>
+
+We are constantly updating our content to reflect the latest travel trends, events, and local insights. Be sure to check back regularly for new articles, guides, and special features.<br><br>
+
+Thank you for visiting the Ireland Travel Blog. We hope our website helps you discover the magic of Ireland and inspires you to embark on your own unforgettable adventure.<br><br>
+
+---<br><br>
+
+</span>
+  </div>
+    </section>
+    <section id="blog">
+      <h2 style="color: #00796b;">Travel Blog</h2>
+      <form id="blogForm">
+        <input type="text" id="blogTitle" placeholder="Blog Title" required>
+        <textarea id="blogContent" placeholder="Write your blog post here..." required></textarea>
+        <button type="submit">Add Post</button>
+      </form>
+      <div id="blogPosts"></div>
+    </section>
+    <section id="contact">
+      <h2 style="color: #00796b;">Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="text" id="subject" placeholder="Subject" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Email</button>
+      </form>
+      <div id="emailPreview"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

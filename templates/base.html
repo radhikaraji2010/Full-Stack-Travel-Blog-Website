@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Travel Blog</title>
+	<link rel="icon" href="{{ url_for('static', filename='icon.png') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+	<style>
+		.container { max-width: 920px; margin: 0 auto; padding: 1rem; }
+		.nav { display:flex; gap:1rem; align-items:center; padding:0.5rem 0; }
+		.nav a { text-decoration:none; font-weight:600; }
+		.flash { padding: 10px; margin: 10px 0; border-radius:6px; }
+		.flash.error { background:#ffe6e6; color:#a40000; }
+		.flash.success { background:#e6ffef; color:#006b2d; }
+		.post { background:#fff; padding:1rem; margin:1rem 0; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+		.post h2 { margin-top:0; }
+		.actions { display:flex; gap:.5rem; }
+		footer { margin:2rem 0; font-size:.9rem; color:#555; }
+		.avatar { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+		.header { display:flex; gap:.75rem; align-items:center; margin-bottom:.5rem; }
+		.meta { color:#666; font-size:.9rem; }
+		/* Themes */
+		.light { background:#f6f7fb; color:#111; }
+		.dark { background:#0e1217; color:#e6e6e6; }
+		.dark .post { background:#151a21; box-shadow:none; }
+		.emerald { background:#e9f8f1; color:#0b3d2e; }
+		.emerald .post { background:#ffffff; border:1px solid #bfe8d3; }
+	</style>
+</head>
+<body class="{{ theme_class() }}">
+	<div class="container">
+		<nav class="nav">
+			<a href="{{ url_for('index') }}">Home</a>
+			{% if current_user.is_authenticated %}
+				<a href="{{ url_for('create_post') }}">New Post</a>
+				<a href="{{ url_for('my_profile') }}">My Profile</a>
+				<span style="margin-left:auto;">Hello, {{ current_user.name }}{% if current_user.is_admin %} (Admin){% endif %}</span>
+				<a href="{{ url_for('logout') }}">Logout</a>
+			{% else %}
+				<span style="margin-left:auto;"></span>
+				<a href="{{ url_for('login') }}">Login</a>
+				<a href="{{ url_for('register') }}">Register</a>
+			{% endif %}
+		</nav>
+
+		{% with messages = get_flashed_messages(with_categories=true) %}
+			{% if messages %}
+				{% for category, message in messages %}
+					<div class="flash {{ category }}">{{ message }}</div>
+				{% endfor %}
+			{% endif %}
+		{% endwith %}
+
+		{% block content %}{% endblock %}
+
+		<footer>
+			&copy; {{ 2025 }} Travel Blog
+		</footer>
+	</div>
+</body>
+</html>

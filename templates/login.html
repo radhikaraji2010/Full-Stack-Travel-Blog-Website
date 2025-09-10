@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h1>Login</h1>
+	<form method="post" class="post">
+		<label>Email<br><input type="email" name="email" required></label><br><br>
+		<label>Password<br><input type="password" name="password" required></label><br><br>
+		<button type="submit">Login</button>
+	</form>
+	<p><a href="{{ url_for('forgot_password') }}">Forgot your password?</a></p>
+{% endblock %}
